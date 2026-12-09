@@ -1,1 +1,95 @@
 @import "tailwindcss";
+
+@theme {
+  --color-candy-pink: #FF6B9D;
+  --color-candy-purple: #C44DFF;
+  --color-candy-blue: #4DA8FF;
+  --color-candy-green: #4DFF88;
+  --color-candy-yellow: #FFD84D;
+  --color-candy-orange: #FF8C4D;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes rainbow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 1s ease-in-out infinite;
+}
+
+.rainbow-bg {
+  background: linear-gradient(45deg, #FF6B9D, #C44DFF, #4DA8FF, #4DFF88, #FFD84D, #FF8C4D);
+  background-size: 300% 300%;
+  animation: rainbow 4s ease infinite;
+}
+
+.book-shadow {
+  box-shadow: 
+    0 20px 60px rgba(196, 77, 255, 0.3),
+    0 0 40px rgba(77, 168, 255, 0.1),
+    inset 0 0 60px rgba(255, 255, 255, 0.1);
+}
+
+.card-hover:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.page-curl {
+  position: relative;
+}
+
+.page-curl::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, transparent 50%, rgba(0,0,0,0.05) 50%);
+  border-radius: 0 0 0 20px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #C44DFF #f0f0f0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
