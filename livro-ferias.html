@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📖 Livro Mágico de Férias - 15 Atividades para Fazer Juntas!</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 50%, #eff6ff 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Floating emojis background */
+.floating-emoji {
+  position: fixed;
+  font-size: 1.5rem;
+  pointer-events: none;
+  opacity: 0.3;
+  animation: floatUp 8s linear infinite;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.3; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+/* Main container */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Title */
+.title {
+  text-align: center;
+  margin-bottom: 2rem;
+  animation: fadeInDown 0.8s ease;
+}
+
+.title h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(90deg, #ec4899, #8b5cf6, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: wiggle 4s ease-in-out infinite;
+}
+
+.title p {
+  color: #6b7280;
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.title .dedication {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,255,255,0.8);
+  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  margin-top: 1rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(1deg); }
+  75% { transform: rotate(-1deg); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  animation: fadeIn 1s ease 0.5s both;
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.7);
+  border-radius: 1rem;
+  padding: 1rem;
+  text-align: center;
+  border: 1px solid rgba(236, 72, 153, 0.1);
+}
+
+.stat-card .number {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.stat-card .label {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.stat-card:nth-child(1) .number { color: #ec4899; }
+.stat-card:nth-child(2) .number { color: #8b5cf6; }
+.stat-card:nth-child(3) .number { color: #3b82f6; }
+
+/* Category grid */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.category-card {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  border: 3px solid;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.category-card:nth-child(1) { border-color: #f9a8d4; animation-delay: 0.1s; }
+.category-card:nth-child(2) { border-color: #c4b5fd; animation-delay: 0.2s; }
+.category-card:nth-child(3) { border-color: #93c5fd; animation-delay: 0.3s; }
+.category-card:nth-child(4) { border-color: #fdba74; animation-delay: 0.4s; }
+.category-card:nth-child(5) { border-color: #86efac; animation-delay: 0.5s; }
+
+.category-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.category-card .bg-emoji {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-size: 3rem;
+  opacity: 0.15;
+}
+
+.category-card .icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.category-card h3 {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.category-card:nth-child(1) h3 { color: #ec4899; }
+.category-card:nth-child(2) h3 { color: #8b5cf6; }
+.category-card:nth-child(3) h3 { color: #3b82f6; }
+.category-card:nth-child(4) h3 { color: #f97316; }
+.category-card:nth-child(5) h3 { color: #22c55e; }
+
+.category-card .emojis {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.category-card .click-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-top: 0.75rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Online games section */
+.online-section {
+  background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  border: 2px solid #bfdbfe;
+  margin-bottom: 2rem;
+  animation: fadeIn 1s ease 0.7s both;
+}
+
+.online-section h3 {
+  color: #1d4ed8;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.game-link {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  border: 1px solid #e0e7ff;
+  transition: all 0.2s ease;
+}
+
+.game-link:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+
+.game-link .game-emoji { font-size: 1.5rem; }
+.game-link .game-name { font-weight: bold; font-size: 0.85rem; color: #374151; }
+.game-link .game-desc { font-size: 0.7rem; color: #6b7280; }
+
+/* Category view */
+.category-view {
+  animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,255,255,0.8);
+  border: none;
+  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: #4b5563;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  margin-bottom: 1.5rem;
+  transition: all 0.2s;
+}
+
+.back-btn:hover { background: white; transform: translateX(-3px); }
+
+.category-header {
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  border: 3px solid;
+}
+
+.category-header.pink { background: #fdf2f8; border-color: #f9a8d4; }
+.category-header.pink h2 { color: #ec4899; }
+.category-header.purple { background: #f5f3ff; border-color: #c4b5fd; }
+.category-header.purple h2 { color: #8b5cf6; }
+.category-header.blue { background: #eff6ff; border-color: #93c5fd; }
+.category-header.blue h2 { color: #3b82f6; }
+.category-header.orange { background: #fff7ed; border-color: #fdba74; }
+.category-header.orange h2 { color: #f97316; }
+.category-header.green { background: #f0fdf4; border-color: #86efac; }
+.category-header.green h2 { color: #22c55e; }
+
+.category-header .header-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.category-header h2 { font-size: 1.75rem; font-weight: bold; }
+.category-header p { color: #6b7280; margin-top: 0.5rem; }
+
+/* Activity list */
+.activity-list { display: flex; flex-direction: column; gap: 1rem; }
+
+.activity-item {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  border: 2px solid #f3f4f6;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.activity-item:hover {
+  transform: translateX(5px) scale(1.01);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  border-color: #e5e7eb;
+}
+
+.activity-item .act-emoji {
+  font-size: 2.5rem;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.activity-item:nth-child(2) .act-emoji { animation-delay: 0.3s; }
+.activity-item:nth-child(3) .act-emoji { animation-delay: 0.6s; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.activity-item .act-content { flex: 1; }
+.activity-item .act-title { font-weight: bold; color: #1f2937; font-size: 1.1rem; }
+.activity-item .act-desc { color: #6b7280; font-size: 0.875rem; margin-top: 0.25rem; }
+.activity-item .act-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+
+.tag {
+  border-radius: 9999px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.tag-print { background: #fdf2f8; color: #be185d; }
+.tag-online { background: #eff6ff; color: #1d4ed8; }
+.tag-make { background: #f0fdf4; color: #15803d; }
+
+.activity-item .arrow {
+  color: #9ca3af;
+  font-size: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal {
+  background: white;
+  border-radius: 1.5rem;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.5rem;
+  position: relative;
+  border: 3px solid;
+  animation: modalIn 0.4s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.8) rotateY(20deg); }
+  to { opacity: 1; transform: scale(1) rotateY(0deg); }
+}
+
+.modal.pink { border-color: #f9a8d4; }
+.modal.purple { border-color: #c4b5fd; }
+.modal.blue { border-color: #93c5fd; }
+.modal.orange { border-color: #fdba74; }
+.modal.green { border-color: #86efac; }
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255,255,255,0.8);
+  border: none;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.2s;
+}
+
+.modal-close:hover { background: #fee2e2; }
+
+.modal-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.modal-header .modal-emoji {
+  font-size: 3rem;
+  display: inline-block;
+  animation: wiggle 2s ease-in-out infinite;
+}
+
+.modal-header h2 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+
+.modal-header h2.pink { color: #ec4899; }
+.modal-header h2.purple { color: #8b5cf6; }
+.modal-header h2.blue { color: #3b82f6; }
+.modal-header h2.orange { color: #f97316; }
+.modal-header h2.green { color: #22c55e; }
+
+.modal-desc {
+  text-align: center;
+  color: #4b5563;
+  background: rgba(255,255,255,0.6);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.modal-section {
+  background: rgba(255,255,255,0.7);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.modal-section h4 {
+  font-weight: bold;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.materials-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.material-tag {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  color: #4b5563;
+}
+
+/* Steps checklist */
+.steps-list { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+.step-item:hover { background: rgba(255,255,255,0.8); }
+.step-item.completed { background: #dcfce7; border-color: #86efac; }
+
+.step-number {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: bold;
+  background: #e5e7eb;
+  color: #6b7280;
+  transition: all 0.2s;
+}
+
+.step-item.completed .step-number {
+  background: #22c55e;
+  color: white;
+}
+
+.step-text {
+  font-size: 0.85rem;
+  color: #374151;
+  line-height: 1.4;
+}
+
+.step-item.completed .step-text {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.completion-msg {
+  text-align: center;
+  color: #16a34a;
+  font-weight: bold;
+  margin-top: 0.75rem;
+  font-size: 1.1rem;
+  animation: popIn 0.5s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* Progress bar */
+.progress-bar {
+  background: rgba(255,255,255,0.5);
+  border-radius: 9999px;
+  height: 0.75rem;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4ade80, #16a34a);
+  border-radius: 9999px;
+  transition: width 0.5s ease;
+}
+
+.progress-text {
+  text-align: center;
+  font-size: 0.7rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+/* Tip box */
+.tip-box {
+  background: #fefce8;
+  border: 2px solid #fde047;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.tip-box h4 {
+  color: #a16207;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.tip-box p {
+  color: #854d0e;
+  font-size: 0.8rem;
+}
+
+/* Modal tags */
+.modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.modal-tag {
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.modal-tag:hover { transform: scale(1.05); }
+.modal-tag-print { background: #fdf2f8; color: #be185d; }
+.modal-tag-online { background: #eff6ff; color: #1d4ed8; }
+.modal-tag-make { background: #f0fdf4; color: #15803d; }
+
+/* Confetti */
+.confetti-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: confettiFall 2s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(400px) rotate(720deg); opacity: 0; }
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 2rem;
+  padding-bottom: 1rem;
+  color: #9ca3af;
+  font-size: 0.875rem;
+}
+
+.footer .hearts {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.footer .hearts span {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.footer .hearts span:nth-child(2) { animation-delay: 0.2s; }
+.footer .hearts span:nth-child(3) { animation-delay: 0.4s; }
+.footer .hearts span:nth-child(4) { animation-delay: 0.6s; }
+.footer .hearts span:nth-child(5) { animation-delay: 0.8s; }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .title h1 { font-size: 1.75rem; }
+  .categories-grid { grid-template-columns: 1fr; }
+  .games-grid { grid-template-columns: 1fr; }
+  .modal { padding: 1rem; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f0f0f0; }
+::-webkit-scrollbar-thumb { background: #c4b5fd; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- Floating emojis -->
+<div id="floating-emojis"></div>
+
+<!-- Main container -->
+<div class="container">
+  <!-- Title -->
+  <div class="title">
+    <h1>📖 Livro Mágico de Férias</h1>
+    <p>✨ 15 ideias incríveis para fazer com a mamãe! ✨</p>
+    <div class="dedication">
+      <span>❤️</span>
+      <span>Para minha filha maravilhosa de 7 anos</span>
+      <span>❤️</span>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="number">5</div>
+      <div class="label">Categorias</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">15</div>
+      <div class="label">Atividades</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">∞</div>
+      <div class="label">Diversão!</div>
+    </div>
+  </div>
+
+  <!-- Main content area -->
+  <div id="main-content"></div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Feito com 💜 para as melhores férias de todas!</p>
+    <div class="hearts">
+      <span>🌟</span><span>💜</span><span>🎨</span><span>💜</span><span>🌟</span>
+    </div>
+  </div>
+</div>
+
+<!-- Modal container -->
+<div id="modal-container"></div>
+
+<script>
+// ============ DATA ============
+const categories = [
+  {
+    id: 1,
+    name: "🎨 Arte & Criatividade",
+    icon: "🎨",
+    color: "pink",
+    activities: [
+      {
+        id: 1,
+        title: "Álbum de Figurinhas da Família",
+        description: "Crie um álbum personalizado com figurinhas desenhadas de todos da família! Cada pessoa vira uma figurinha especial com superpoderes.",
+        materials: ["Papel A4", "Lápis de cor", "Tesoura", "Cola", "Caderno pequeno"],
+        steps: [
+          "Desenhe cada membro da família como se fosse uma figurinha",
+          "Dê superpoderes engraçados para cada um (ex: mamãe raio-laser de abraços!)",
+          "Recorte as figurinhas com cuidado",
+          "Cole no caderno criando seu álbum especial",
+          "Decore a capa com glitter e adesivos!"
+        ],
+        emoji: "📔",
+        tip: "Cada figurinha pode ter uma 'habilidade especial' baseada no que a pessoa faz de melhor!",
+        printable: true
+      },
+      {
+        id: 2,
+        title: "Mandala Mágica de Papel",
+        description: "Crie mandalas coloridas usando técnicas de dobradura e recorte - cada uma fica única e mágica!",
+        materials: ["Papel colorido", "Tesoura", "Cola", "Glitter", "Lápis"],
+        steps: [
+          "Dobre um papel quadrado ao meio 3 vezes (triângulo)",
+          "Desenhe formas no triângulo (corações, estrelas, ondas)",
+          "Recorte os desenhos com cuidado",
+          "Abra o papel devagar - SURPRESA! Uma mandala aparece!",
+          "Cole em papel preto e adicione glitter para brilhar"
+        ],
+        emoji: "🌸",
+        tip: "Faça várias mandalas diferentes e pendure na janela - o sol vai brilhar através dos buraquinhos!",
+        printable: true
+      },
+      {
+        id: 3,
+        title: "Máscara de Animal Fantástico",
+        description: "Invente um animal que não existe e crie uma máscara dele! Pode ter asas de borboleta e chifres de unicórnio ao mesmo tempo!",
+        materials: ["Prato de papel", "Tintas", "Penas (ou papel colorido)", "Elástico", "Cola", "Brilhos"],
+        steps: [
+          "Pense no seu animal fantástico - como ele é?",
+          "Corte o prato de papel no formato da máscara",
+          "Pinte com as cores que imaginar",
+          "Cole penas, papéis brilhantes e decorações",
+          "Faça furinhos e coloque o elástico",
+          "Agora é só brincar de ser o animal!"
+        ],
+        emoji: "🦄",
+        tip: "Dê um nome engraçado para o animal e invente uma história sobre ele!",
+        printable: true
+      }
+    ]
+  },
+  {
+    id: 2,
+    name: "🎮 Jogos & Diversão",
+    icon: "🎮",
+    color: "purple",
+    activities: [
+      {
+        id: 4,
+        title: "Caça ao Tesouro em Casa",
+        description: "Crie um mapa do tesouro pela casa com pistas engraçadas e um prêmio no final!",
+        materials: ["Papel", "Canetinhas", "Um 'tesouro' (pode ser um chocolate!)"],
+        steps: [
+          "Esconda o tesouro em algum lugar da casa",
+          "Crie 5-7 pistas escritas (ou desenhadas para quem ainda não lê bem)",
+          "Cada pista leva ao próximo esconderijo",
+          "A última pista leva ao tesouro!",
+          "Faça um mapa decorado para ficar mais divertido"
+        ],
+        emoji: "🗺️",
+        tip: "Use rimas nas pistas! Ex: 'Para me encontrar, vá até onde a água cai e você se molha todo dia!'",
+        printable: true
+      },
+      {
+        id: 5,
+        title: "Jogo da Memória Gigante",
+        description: "Faça um jogo da memória COMPLETAMENTE MALUCO com pares impossíveis e engraçados!",
+        materials: ["Cartolina ou papelão", "Canetinhas", "Tesoura"],
+        steps: [
+          "Corte 20 retângulos iguais de cartolina",
+          "Desenhe 10 pares MALUCOS (ex: gato de chapéu, pizza voando, unicórnio dançando)",
+          "Cada par deve ter 2 cartas iguais",
+          "Misture todas e coloque viradas para baixo",
+          "Joguem alternando - quem achar mais pares ganha!"
+        ],
+        emoji: "🃏",
+        tip: "Quanto mais maluco o desenho, mais divertido! Desenhem juntas rindo muito!",
+        printable: true
+      },
+      {
+        id: 6,
+        title: "Jogos Online Divertidos",
+        description: "Sites seguros e educativos para brincar online juntas!",
+        materials: ["Computador ou tablet", "Internet"],
+        steps: [
+          "Acessem juntos os sites recomendados abaixo",
+          "Escolham um jogo para jogar juntas",
+          "Revezem quem joga e quem ajuda",
+          "Comentem o que está acontecendo no jogo!",
+          "Façam um desenho do jogo favorito depois"
+        ],
+        emoji: "💻",
+        tip: "Sites recomendados: pbskids.org (jogos educativos), scratch.mit.edu (criar seus próprios jogos!), poki.com/kids (jogos variados para crianças)",
+        onlineLink: "https://scratch.mit.edu/",
+        printable: false
+      }
+    ]
+  },
+  {
+    id: 3,
+    name: "🔬 Ciência & Experiências",
+    icon: "🔬",
+    color: "blue",
+    activities: [
+      {
+        id: 7,
+        title: "Vulcão de Bicarbonato",
+        description: "Faça um vulcão ERUPCIONAR na cozinha! É mágica... quer dizer, CIÊNCIA! 🌋",
+        materials: ["Bicarbonato de sódio", "Vinagre", "Corante vermelho", "Detergente", "Garrafinha", "Massinha ou areia"],
+        steps: [
+          "Faça uma montanha com massinha ao redor da garrafinha",
+          "Coloque 3 colheres de bicarbonato dentro",
+          "Adicione uma gota de detergente",
+          "Coloque corante vermelho",
+          "Contem até 3... e JOGUEM O VINAGRE! 🌋💥",
+          "O 'lava' vai espumar e transbordar!"
+        ],
+        emoji: "🌋",
+        tip: "Faça ao ar livre ou em cima de uma bandeja! E repita quantas vezes quiserem - nunca cansa!",
+        printable: false
+      },
+      {
+        id: 8,
+        title: "Arco-Íris em um Pote",
+        description: "Crie um arco-íris líquido com líquidos de densidades diferentes - cada camada de uma cor!",
+        materials: ["Pote transparente alto", "Mel", "Detergente azul", "Óleo", "Água com corante", "Álcool com corante"],
+        steps: [
+          "Coloque mel no fundo do pote (camada 1)",
+          "Adicione detergente azul devagar (camada 2)",
+          "Coloque água com corante verde bem devagar (camada 3)",
+          "Adicione óleo (camada 4)",
+          "Por último, álcool com corante roxo (camada 5)",
+          "Veja o arco-íris se formar! Cada líquido fica separado!"
+        ],
+        emoji: "🌈",
+        tip: "Use um conta-gotas ou seringa para colocar os líquidos bem devagar - assim as camadas ficam perfeitas!",
+        printable: false
+      },
+      {
+        id: 9,
+        title: "Borboleta que Anda (Capilaridade)",
+        description: "Veja a água 'andar' pelo papel e criar uma borboleta colorida como mágica!",
+        materials: ["Filtro de café ou papel toalha", "Canetinhas coloridas", "Água", "Prato"],
+        steps: [
+          "Corte o filtro de café em formato de borboleta",
+          "Desenhe padrões com canetinhas coloridas nas asas",
+          "Coloque a borboleta sobre o prato",
+          "Pingue água devagar nas asas",
+          "VEJA A MÁGICA: as cores se espalham e se misturam!",
+          "Cada borboleta fica diferente e única!"
+        ],
+        emoji: "🦋",
+        tip: "Deixe secar e cole na janela - ficam lindas com a luz do sol passando!",
+        printable: false
+      }
+    ]
+  },
+  {
+    id: 4,
+    name: "🍪 Culinária Divertida",
+    icon: "👩‍🍳",
+    color: "orange",
+    activities: [
+      {
+        id: 10,
+        title: "Pizza de Pão de Forma",
+        description: "Façam mini pizzas divertidas com formatos de bichinhos e carinhas! 🍕",
+        materials: ["Pão de forma", "Molho de tomate", "Queijo", "Presunto", "Azeitonas", "Milho"],
+        steps: [
+          "Use um copo para cortar o pão em círculos",
+          "Passem molho de tomate em cada 'mini pizza'",
+          "Façam carinhas com os ingredientes! (azeitona = olhos, milho = nariz)",
+          "Coloquem queijo por cima",
+          "Peçam para um adulto colocar no forno",
+          "Enquanto espera, desenhem a pizza dos sonhos!"
+        ],
+        emoji: "🍕",
+        tip: "Cada uma faz a sua pizza com a cara que quiser! Pode fazer pizza de princesa, de dinossauro, de gato...",
+        printable: false
+      },
+      {
+        id: 11,
+        title: "Biscoitos Decorados com Glacê",
+        description: "Façam biscoitos e decorem como se fossem telas de pintura! Cada um é uma obra de arte comestível! 🎨🍪",
+        materials: ["Biscoito tipo maizena", "Açúcar de confeiteiro", "Suco de limão", "Corantes alimentares", "Sacos plásticos pequenos"],
+        steps: [
+          "Misture açúcar de confeiteiro com gotinhas de limão até virar glacê",
+          "Divida em potinhos e coloque corantes diferentes",
+          "Coloque cada glacê num saquinho plástico e corte a pontinha",
+          "Agora é só DECORAR os biscoitos como se fosse um pincel!",
+          "Façam flores, estrelas, corações, carinhas...",
+          "Deixe secar e PRONTO! Arte comestível!"
+        ],
+        emoji: "🍪",
+        tip: "Façam uma 'exposição de arte' na mesa e depois comam as obras-primas!",
+        printable: false
+      },
+      {
+        id: 12,
+        title: "Sorvete Mágico no Saquinho",
+        description: "Façam sorvete em 5 minutos usando apenas um saquinho e muito balanço! É ciência + sobremesa! 🍦",
+        materials: ["2 sacos zip grandes", "1 saco zip pequeno", "Leite", "Açúcar", "Baunilha", "Muito gelo", "Sal grosso"],
+        steps: [
+          "No saco pequeno: misture leite + açúcar + baunilha e feche bem",
+          "No saco grande: coloque MUITO gelo + 3 colheres de sal",
+          "Coloque o saco pequeno DENTRO do saco grande com gelo",
+          "Feche tudo e BALANCEM COM FORÇA por 5 minutos!",
+          "Abram e VEJAM: virou sorvete! 🍦✨",
+          "Adicione granulados e aproveitem!"
+        ],
+        emoji: "🍦",
+        tip: "Coloquem uma música animada e dancem enquanto balançam! O exercício faz parte da receita!",
+        printable: false
+      }
+    ]
+  },
+  {
+    id: 5,
+    name: "📚 Histórias & Imaginação",
+    icon: "📚",
+    color: "green",
+    activities: [
+      {
+        id: 13,
+        title: "Teatro de Sombras",
+        description: "Transformem o quarto num cinema mágico com sombras de animais e personagens! 🎭",
+        materials: ["Lanterna ou lanterna do celular", "Papelão", "Palitos de churrasco", "Tesoura", "Lençol branco"],
+        steps: [
+          "Recortem silhuetas no papelão (borboleta, cachorro, princesa, dragão)",
+          "Colem cada silhueta num palito",
+          "Pendurem o lençol branco na parede",
+          "Apaguem as luzes e liguem a lanterna atrás do lençol",
+          "Movam as silhuetas entre a luz e o lençol",
+          "INVENTEM UMA HISTÓRIA com os personagens!"
+        ],
+        emoji: "🎭",
+        tip: "Gravem a história no celular! Vocês criaram um FILME juntas!",
+        printable: false
+      },
+      {
+        id: 14,
+        title: "Livro de Histórias Malucas",
+        description: "Criem um livro DO ZERO onde vocês são as autoras! Com direito a capa bonita e dedicatória!",
+        materials: ["Folhas A4 dobradas ao meio", "Grampeador", "Lápis de cor", "Canetinhas", "Adesivos"],
+        steps: [
+          "Dobrem 5 folhas ao meio e grampeiem - virou um livrinho!",
+          "Façam uma capa bonita com o título da história",
+          "Inventem a história juntas (uma começa, outra continua)",
+          "Desenhem as cenas em cada página",
+          "Escrevam (ou ditem para o adulto escrever)",
+          "Leiam o livro prontinho para toda a família!"
+        ],
+        emoji: "📖",
+        tip: "Usem 'Era uma vez...' para começar! E deixem a história ter um final SURPREENDENTE!",
+        printable: true
+      },
+      {
+        id: 15,
+        title: "Mapa do Mundo Imaginário",
+        description: "Criem um mapa de um mundo que só existe na imaginação de vocês! Com países malucos e criaturas!",
+        materials: ["Cartolina grande", "Canetinhas", "Lápis de cor", "Cola", "Papel colorido"],
+        steps: [
+          "Desenhem o formato dos continentes (podem ser malucos!)",
+          "Criem nomes engraçados para cada lugar (País do Chocolate, Ilha dos Gatos...)",
+          "Desenhem as criaturas que moram em cada lugar",
+          "Façam legendas com rios, montanhas, florestas",
+          "Adicionem uma bússola e título bonito",
+          "Usem o mapa para jogar RPG - inventem aventuras!"
+        ],
+        emoji: "🗺️",
+        tip: "Esse mapa pode virar um JOGO! Cada lugar tem um desafio para completar!",
+        printable: true
+      }
+    ]
+  }
+];
+
+const onlineGames = [
+  { name: "Scratch", desc: "Crie seus próprios jogos e animações!", emoji: "🐱", url: "https://scratch.mit.edu/" },
+  { name: "PBS Kids", desc: "Jogos educativos e divertidos!", emoji: "🧩", url: "https://www.pbskids.org/games" },
+  { name: "Poki Kids", desc: "Centenas de jogos para crianças!", emoji: "🎯", url: "https://poki.com/en/c/kids" },
+  { name: "Nat Geo Kids", desc: "Jogos sobre animais e natureza!", emoji: "🌍", url: "https://www.nationalgeographic.com/kids/" }
+];
+
+// ============ STATE ============
+let currentView = 'index'; // 'index' or category id
+let completedSteps = {};
+
+// ============ RENDER ============
+function renderIndex() {
+  const content = document.getElementById('main-content');
+  
+  let categoriesHTML = categories.map((cat, i) => `
+    <div class="category-card" onclick="openCategory(${cat.id})" style="animation-delay: ${(i+1) * 0.1}s">
+      <div class="bg-emoji">${cat.activities[0].emoji}</div>
+      <div class="icon">${cat.icon}</div>
+      <h3>${cat.name}</h3>
+      <p style="color: #6b7280; font-size: 0.85rem;">${cat.activities.length} atividades incríveis!</p>
+      <div class="emojis">
+        ${cat.activities.map(a => `<span>${a.emoji}</span>`).join('')}
+      </div>
+      <div class="click-hint">✨ Clique para ver!</div>
+    </div>
+  `).join('');
+
+  let gamesHTML = onlineGames.map(game => `
+    <a href="${game.url}" target="_blank" rel="noopener noreferrer" class="game-link">
+      <span class="game-emoji">${game.emoji}</span>
+      <div>
+        <div class="game-name">${game.name}</div>
+        <div class="game-desc">${game.desc}</div>
+      </div>
+    </a>
+  `).join('');
+
+  content.innerHTML = `
+    <div class="categories-grid">
+      ${categoriesHTML}
+    </div>
+    <div class="online-section">
+      <h3>🖥️ 🎮 Jogos Online Recomendados</h3>
+      <div class="games-grid">
+        ${gamesHTML}
+      </div>
+    </div>
+  `;
+}
+
+function renderCategory(categoryId) {
+  const cat = categories.find(c => c.id === categoryId);
+  if (!cat) return;
+
+  const content = document.getElementById('main-content');
+  
+  let activitiesHTML = cat.activities.map((act, i) => `
+    <div class="activity-item" onclick="openActivity(${cat.id}, ${act.id})" style="animation: fadeInUp 0.5s ease ${i * 0.1}s both;">
+      <span class="act-emoji">${act.emoji}</span>
+      <div class="act-content">
+        <div class="act-title">${act.title}</div>
+        <div class="act-desc">${act.description}</div>
+        <div class="act-tags">
+          ${act.printable ? '<span class="tag tag-print">🖨️ Imprimir</span>' : ''}
+          ${act.onlineLink ? '<span class="tag tag-online">🖥️ Online</span>' : ''}
+          <span class="tag tag-make">✂️ Fazer</span>
+        </div>
+      </div>
+      <span class="arrow">→</span>
+    </div>
+  `).join('');
+
+  content.innerHTML = `
+    <div class="category-view">
+      <button class="back-btn" onclick="goBack()">← Voltar ao índice</button>
+      <div class="category-header ${cat.color}">
+        <div class="header-icon">${cat.icon}</div>
+        <h2>${cat.name}</h2>
+        <p>Escolha uma atividade para começar a diversão!</p>
+      </div>
+      <div class="activity-list">
+        ${activitiesHTML}
+      </div>
+    </div>
+  `;
+}
+
+function openCategory(id) {
+  currentView = id;
+  renderCategory(id);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack() {
+  currentView = 'index';
+  renderIndex();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openActivity(categoryId, activityId) {
+  const cat = categories.find(c => c.id === categoryId);
+  const act = cat.activities.find(a => a.id === activityId);
+  if (!act || !cat) return;
+
+  const key = `${categoryId}-${activityId}`;
+  if (!completedSteps[key]) completedSteps[key] = [];
+
+  const modal = document.getElementById('modal-container');
+  
+  let stepsHTML = act.steps.map((step, i) => {
+    const isCompleted = completedSteps[key].includes(i);
+    return `
+      <div class="step-item ${isCompleted ? 'completed' : ''}" onclick="toggleStep('${key}', ${i}, ${categoryId}, ${activityId})">
+        <div class="step-number">${isCompleted ? '✓' : (i + 1)}</div>
+        <span class="step-text">${step}</span>
+      </div>
+    `;
+  }).join('');
+
+  let materialsHTML = act.materials.map(m => `<span class="material-tag">${m}</span>`).join('');
+
+  const progress = (completedSteps[key].length / act.steps.length) * 100;
+  const allDone = completedSteps[key].length === act.steps.length;
+
+  modal.innerHTML = `
+    <div class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal ${cat.color}" onclick="event.stopPropagation()">
+        ${allDone ? '<div class="confetti-container" id="confetti"></div>' : ''}
+        <button class="modal-close" onclick="closeModalDirect()">✕</button>
+        <div class="modal-header">
+          <span class="modal-emoji">${act.emoji}</span>
+          <h2 class="${cat.color}">${act.title}</h2>
+        </div>
+        <div class="modal-desc">${act.description}</div>
+        <div class="modal-section">
+          <h4>💡 Materiais necessários:</h4>
+          <div class="materials-list">${materialsHTML}</div>
+        </div>
+        <div class="modal-section">
+          <h4>⭐ Passo a passo (clique para marcar!):</h4>
+          <div class="steps-list">${stepsHTML}</div>
+          ${allDone ? '<div class="completion-msg">🎉 PARABÉNS! Vocês completaram! 🌟</div>' : ''}
+        </div>
+        <div class="tip-box">
+          <h4>💡 Dica especial:</h4>
+          <p>${act.tip}</p>
+        </div>
+        <div class="modal-tags">
+          ${act.printable ? '<span class="modal-tag modal-tag-print">🖨️ Pode imprimir!</span>' : ''}
+          ${act.onlineLink ? `<a href="${act.onlineLink}" target="_blank" class="modal-tag modal-tag-online">🖥️ Jogar Online! ↗</a>` : ''}
+          <span class="modal-tag modal-tag-make">✂️ Mãos à obra!</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: ${progress}%"></div>
+        </div>
+        <div class="progress-text">${completedSteps[key].length}/${act.steps.length} passos completos</div>
+      </div>
+    </div>
+  `;
+
+  if (allDone) {
+    setTimeout(() => launchConfetti(), 100);
+  }
+}
+
+function toggleStep(key, stepIndex, categoryId, activityId) {
+  if (!completedSteps[key]) completedSteps[key] = [];
+  
+  const idx = completedSteps[key].indexOf(stepIndex);
+  if (idx > -1) {
+    completedSteps[key].splice(idx, 1);
+  } else {
+    completedSteps[key].push(stepIndex);
+  }
+  
+  openActivity(categoryId, activityId);
+}
+
+function closeModal(event) {
+  if (event.target.classList.contains('modal-overlay')) {
+    document.getElementById('modal-container').innerHTML = '';
+  }
+}
+
+function closeModalDirect() {
+  document.getElementById('modal-container').innerHTML = '';
+}
+
+function launchConfetti() {
+  const container = document.getElementById('confetti');
+  if (!container) return;
+  
+  const emojis = ['⭐', '🎉', '✨', '🌟', '💫', '🎊', '🥳'];
+  
+  for (let i = 0; i < 20; i++) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti-piece';
+    piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.animationDelay = Math.random() * 0.5 + 's';
+    piece.style.animationDuration = (1.5 + Math.random()) + 's';
+    container.appendChild(piece);
+  }
+}
+
+// ============ FLOATING EMOJIS ============
+function createFloatingEmojis() {
+  const container = document.getElementById('floating-emojis');
+  const emojis = ['🌟', '⭐', '✨', '💫', '🎨', '🎮', '🔬', '🍪', '📚', '🦋', '🌈', '🎭', '🍕', '🍦', '📖', '🦄', '🌸', '🃏'];
+  
+  emojis.forEach((emoji, i) => {
+    const el = document.createElement('div');
+    el.className = 'floating-emoji';
+    el.textContent = emoji;
+    el.style.left = (Math.random() * 100) + '%';
+    el.style.animationDelay = (i * 1.5) + 's';
+    el.style.animationDuration = (6 + Math.random() * 4) + 's';
+    container.appendChild(el);
+  });
+}
+
+// ============ INIT ============
+document.addEventListener('DOMContentLoaded', () => {
+  createFloatingEmojis();
+  renderIndex();
+});
+</script>
+</body>
+</html>
