@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>AURALIS — A Arena dos Escolhidos</title>
+<link rel="stylesheet" href="style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- ============ TELA INICIAL ============ -->
+<div id="title-screen">
+  <div class="title-inner">
+    <h1 class="game-logo">AURALIS</h1>
+    <p class="game-subtitle">— A Arena dos Escolhidos —</p>
+
+    <div class="name-row">
+      <label for="player-name">Nome do Escolhido</label>
+      <input id="player-name" maxlength="16" placeholder="Digite seu nome..." autocomplete="off" />
+    </div>
+
+    <p class="choose-label">Escolha sua classe</p>
+    <div id="class-grid"><!-- cards gerados via JS --></div>
+
+    <div class="title-buttons">
+      <button id="btn-continue" class="btn gold hidden">Continuar Jornada</button>
+      <button id="btn-start" class="btn gold" disabled>Começar Jornada</button>
+    </div>
+    <p class="hint">WASD move • Mouse gira a câmera • Clique ataca • E interage • 1/2/3 magia • Q ultimate</p>
+  </div>
+</div>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+  <div id="hud-top-left">
+    <div id="hud-name">—</div>
+    <div id="hud-class">—</div>
+    <div class="bar hp-bar"><div id="hp-fill"></div><span id="hp-text"></span></div>
+    <div class="bar mp-bar"><div id="mp-fill"></div><span id="mp-text"></span></div>
+  </div>
+
+  <canvas id="minimap" width="150" height="150"></canvas>
+
+  <div id="crosshair">·</div>
+
+  <div id="spell-bar">
+    <div class="slot" id="slot-1"><b>1</b><span id="slot-1-label">🔥</span></div>
+    <div class="slot" id="slot-2"><b>2</b><span id="slot-2-label">❄</span></div>
+    <div class="slot" id="slot-3"><b>3</b><span id="slot-3-label">⚡</span></div>
+    <div class="slot ult" id="slot-q"><b>Q</b><span id="slot-q-label">✨</span></div>
+  </div>
+
+  <div id="interact-tip" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+  <div id="lock-msg" class="hidden">Clique na tela para capturar o mouse</div>
+
+  <!-- Controles touch -->
+  <div id="touch-ui" class="hidden">
+    <div id="joystick"><div id="joystick-knob"></div></div>
+    <button id="btn-action">⚔</button>
+    <button id="btn-magic" class="touch-spell hidden">✨</button>
+    <button id="btn-ult" class="touch-spell hidden">🌟</button>
+  </div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
