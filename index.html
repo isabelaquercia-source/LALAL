@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEXUS — AI Launcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+
+<!-- ══════════════ AURORA BACKGROUND ══════════════ -->
+<div class="aurora" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+</div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<svg class="noise" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <filter id="noiseFilter">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+</svg>
+
+<div class="app">
+
+  <!-- ══════════════ SIDEBAR ══════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" fill="url(#boltGrad)"/><defs><linearGradient id="boltGrad" x1="4" y1="2" x2="19" y2="22"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">NEXUS</span>
+        <span class="brand-sub">AI&nbsp;LAUNCHER&nbsp;· v2.6</span>
+      </div>
+    </div>
+
+    <button class="search-trigger" id="searchTrigger">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Buscar IAs…</span>
+      <kbd>Ctrl</kbd><kbd>K</kbd>
+    </button>
+
+    <nav class="nav" id="navCategories">
+      <div class="sliding-pill" id="slidingPill"></div>
+      <!-- items injetados via JS -->
+    </nav>
+
+    <div class="sidebar-section">
+      <span class="section-label">Filtros</span>
+      <label class="toggle-row" id="unusedRow">
+        <span class="toggle-info">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          Nunca usei
+        </span>
+        <input type="checkbox" id="filterUnused" />
+        <span class="toggle-switch"></span>
+      </label>
+      <div class="density-block">
+        <span class="section-label">Densidade</span>
+        <div class="density-seg" id="densitySeg">
+          <button data-density="compact" title="Compacto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <button data-density="normal" class="active" title="Normal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+          </button>
+          <button data-density="spacious" title="Espaçoso">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16M4 12h16M4 20h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat-num mono" id="statTotal">0</span>
+          <span class="stat-label">IAs</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num mono" id="statFavs">0</span>
+          <span class="stat-label">Favs</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num mono" id="statUsed">0</span>
+          <span class="stat-label">Usadas</span>
+        </div>
+      </div>
+      <div class="live-row">
+        <span class="pulse-dot"></span>
+        <span class="mono tiny">SYNC · localStorage</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══════════════ MAIN ══════════════ -->
+  <main class="main">
+
+    <!-- DOCK DE FAVORITOS (sticky) -->
+    <div class="dock-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="pageTitle">Todas as IAs</h1>
+          <span class="count-badge mono" id="countBadge">34 ferramentas</span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-ghost" id="btnAdd" title="Adicionar IA nova">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Nova IA</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="dock glass" id="favDock">
+        <div class="dock-label">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L21.5 9.3l-4.75 4.4 1.15 6.8L12 17.77 6.1 20.5l1.15-6.8L2.5 9.3l6.6-1.04L12 2z"/></svg>
+          <span>DOCK</span>
+        </div>
+        <div class="dock-items" id="dockItems"><!-- chips via JS --></div>
+        <div class="dock-empty mono" id="dockEmpty">nenhum favorito — clique na ☆ de um card</div>
+      </div>
+    </div>
+
+    <!-- GRID BENTO -->
+    <section class="bento" id="bentoGrid"><!-- cards via JS --></section>
+
+    <div class="empty-state hidden" id="emptyState">
+      <div class="empty-icon">∅</div>
+      <p class="empty-title">Nada por aqui</p>
+      <p class="empty-sub mono">tente outro filtro ou adicione uma nova IA</p>
+      <button class="btn btn-primary" id="btnAddEmpty">+ Adicionar IA</button>
+    </div>
+
+    <footer class="main-footer mono tiny">
+      NEXUS © 2026 · <span id="clock" class="mono">--:--:--</span> · dados 100% locais
+    </footer>
+  </main>
+</div>
+
+<!-- ══════════════ COMMAND PALETTE ══════════════ -->
+<div class="palette-backdrop hidden" id="paletteBackdrop">
+  <div class="palette glass" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="palette-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" id="paletteInput" placeholder="Digite para buscar IAs, ações…" autocomplete="off" spellcheck="false" />
+      <kbd>ESC</kbd>
+    </div>
+    <div class="palette-list" id="paletteList"></div>
+    <div class="palette-footer mono tiny">
+      <span><kbd>↑↓</kbd> navegar</span>
+      <span><kbd>↵</kbd> abrir</span>
+      <span><kbd>⌘F</kbd> favoritar</span>
+      <span><kbd>esc</kbd> fechar</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ MODAL CRUD ══════════════ -->
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal glass" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h2 id="modalTitle">Nova IA</h2>
+      <button class="icon-btn" id="modalClose" aria-label="Fechar">✕</button>
+    </div>
+    <form id="aiForm" class="modal-body">
+      <input type="hidden" id="fId" />
+      <div class="field">
+        <label class="lbl-upper" for="fName">Nome *</label>
+        <input class="inp" type="text" id="fName" placeholder="Ex.: Claude" required maxlength="40" />
+      </div>
+      <div class="field">
+        <label class="lbl-upper" for="fDesc">Descrição</label>
+        <input class="inp" type="text" id="fDesc" placeholder="O que ela faz em uma linha" maxlength="90" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label class="lbl-upper" for="fUrl">URL *</label>
+          <input class="inp mono" type="url" id="fUrl" placeholder="https://…" required />
+        </div>
+        <div class="field">
+          <label class="lbl-upper" for="fCat">Categoria</label>
+          <select class="inp" id="fCat"></select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label class="lbl-upper" for="fColor">Cor do logo</label>
+          <input class="inp color-inp" type="color" id="fColor" value="#a78bfa" />
+        </div>
+        <div class="field grow">
+          <label class="lbl-upper">Preview</label>
+          <div class="logo-preview" id="logoPreview"></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger hidden" id="btnDelete">Excluir</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" id="btnCancel">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
