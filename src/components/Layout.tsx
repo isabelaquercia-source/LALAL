@@ -6,8 +6,10 @@ export interface NavItem {
   icon: string
 }
 
-export const navItems: NavItem[] = [
+const navItems: NavItem[] = [
   { id: 'inicio', label: 'Início', icon: '🏠' },
+  { id: 'guia', label: 'Guia passo a passo', icon: '🧭' },
+  { id: 'mesa', label: 'Mesa interativa', icon: '🎮' },
   { id: 'historia', label: 'A História', icon: '📜' },
   { id: 'componentes', label: 'Componentes', icon: '🧩' },
   { id: 'preparacao', label: 'Preparação', icon: '📋' },
@@ -112,7 +114,7 @@ export default function Layout({
 
       {/* Main content */}
       <main className="flex-1 min-w-0">
-        <div className="mx-auto max-w-5xl px-4 sm:px-8 py-8 sm:py-12">{children}</div>
+        <div className={`mx-auto px-4 sm:px-8 py-8 sm:py-12 ${active === 'mesa' || active === 'guia' ? 'max-w-7xl' : 'max-w-5xl'}`}>{children}</div>
         <footer className="border-t border-abyss-600/40 py-6 text-center text-xs text-gray-500 px-4">
           <p>
             Hellscape Academy — projeto de fã para aprender <span className="text-spectral-400">Massive Darkness 2: Hellscape</span> (jogo de tabuleiro cooperativo, 1–6 jogadores).

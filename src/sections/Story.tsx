@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { SectionTitle, Card, NoteBox } from '../components/ui'
 import { loreTimeline } from '../data/gameData'
+import ManualFigure from '../components/ManualFigure'
 
 export default function Story() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
@@ -24,6 +25,11 @@ export default function Story() {
           máximo alguns dias. <strong className="text-ember-300">Ou assim costumava ser, até então.</strong>
         </p>
       </Card>
+
+      <div className="mb-8 grid gap-4 sm:grid-cols-2">
+        <ManualFigure src="/manual/story-darkness.jpg" alt="Criatura das trevas diante de uma coluna de luz" caption="A Escuridão avança, mas a Luz ainda resiste." page={6} />
+        <ManualFigure src="/manual/story-archangel.jpg" alt="Arcanjo alado da ilustração do manual" caption="A campanha leva os heróis ao próprio Inferno." page={7} />
+      </div>
 
       {/* Interactive timeline */}
       <h2 className="font-display text-2xl font-bold text-ember-300 mb-4">Linha do tempo</h2>

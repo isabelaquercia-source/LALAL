@@ -1,6 +1,21 @@
 import { useEffect, useState } from 'react'
 import { SectionTitle, Card, Badge, BulletList, NoteBox } from '../components/ui'
 import { missions } from '../data/gameData'
+import ManualFigure from '../components/ManualFigure'
+
+const missionVisuals: Record<number, { src: string; page: number }> = {
+  0: { src: '/manual/tutorial-map.jpg', page: 37 },
+  1: { src: '/manual/mission-road.jpg', page: 38 },
+  2: { src: '/manual/mission-passage.jpg', page: 39 },
+  3: { src: '/manual/mission-artifact.jpg', page: 40 },
+  4: { src: '/manual/mission-cursed.jpg', page: 41 },
+  5: { src: '/manual/mission-labyrinth.jpg', page: 42 },
+  6: { src: '/manual/mission-beast.jpg', page: 43 },
+  7: { src: '/manual/mission-miguel.jpg', page: 44 },
+  8: { src: '/manual/mission-souls.jpg', page: 46 },
+  9: { src: '/manual/mission-keys.jpg', page: 48 },
+  10: { src: '/manual/mission-escape.jpg', page: 50 },
+}
 
 const STORAGE_KEY = 'hellscape-mission-progress'
 
@@ -77,6 +92,7 @@ export default function Missions() {
         {missions.map((mission) => {
           const isOpen = expanded === mission.id
           const isDone = !!completed[mission.id]
+          const visual = missionVisuals[mission.id]
           return (
             <Card
               key={mission.id}
@@ -123,6 +139,9 @@ export default function Missions() {
               {isOpen && (
                 <div className="mt-5 pt-5 border-t border-abyss-600/50 fade-up space-y-4">
                   <p className="text-gray-300 leading-relaxed text-sm sm:text-base italic">"{mission.intro}"</p>
+
+                  {visual && <ManualFigure src={visual.src} alt={`Mapa e componentes da missão ${mission.name}`} caption={`Referência visual da missão ${mission.name}; confirme a montagem no mapa oficial.`} page={visual.page} />}
+                  {mission.id === 10 && <ManualFigure src="/manual/mission-escape-final.jpg" alt="Complemento visual da missão Fuga do Inferno" caption="A fase final da Fuga do Inferno apresenta o Monstro Vagante Final e os Portais Dimensionais." page={51} />}
 
                   <div className="flex flex-wrap gap-2">
                     <Badge color="#a78bfa">🧩 Peças: {mission.pieces}</Badge>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { SectionTitle, Card, CardTitle, NoteBox } from '../components/ui'
 import { setupSteps } from '../data/gameData'
+import ManualFigure from '../components/ManualFigure'
 
 const STORAGE_KEY = 'hellscape-setup-progress'
 
@@ -36,6 +37,8 @@ export default function Setup() {
         title="Preparação da Partida"
         subtitle="Checklist interativo passo a passo. Marque cada item conforme monta a mesa — seu progresso fica salvo neste navegador."
       />
+
+      <ManualFigure className="mb-6" src="/manual/setup-hero.jpg" alt="Componentes e tabuleiro usados na preparação do herói" caption="Confira os componentes de cada herói antes de iniciar a missão." page={13} />
 
       {/* Progress bar */}
       <Card className="mb-6 sticky top-[57px] lg:top-4 z-30 border-ember-400/40">

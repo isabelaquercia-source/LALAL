@@ -1,5 +1,6 @@
 import { SectionTitle, Card, CardTitle, Badge, BulletList } from '../components/ui'
 import { gamePhases } from '../data/gameData'
+import ManualFigure from '../components/ManualFigure'
 
 export default function Home({ onNavigate }: { onNavigate: (id: string) => void }) {
   return (
@@ -30,6 +31,29 @@ export default function Home({ onNavigate }: { onNavigate: (id: string) => void 
           </p>
         </div>
       </Card>
+
+      <div className="mb-8 grid gap-4 sm:grid-cols-2">
+        <button type="button" onClick={() => onNavigate('guia')} className="group rounded-2xl border border-ember-400/60 bg-gradient-to-br from-ember-500/20 to-abyss-800 p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-300 hover:shadow-xl hover:shadow-ember-500/10">
+          <span className="text-3xl" aria-hidden>🧭</span>
+          <span className="mt-3 block font-display text-xl font-bold text-ember-300">Começar o Guia passo a passo</span>
+          <span className="mt-2 block text-sm leading-relaxed text-gray-300">16 etapas com imagens, ações na mesa, possibilidades e progresso salvo. Ideal para a primeira partida.</span>
+          <span className="mt-3 inline-block text-sm font-bold text-ember-300">Abrir trilha →</span>
+        </button>
+        <button type="button" onClick={() => onNavigate('mesa')} className="group rounded-2xl border border-spectral-400/60 bg-gradient-to-br from-spectral-500/20 to-abyss-800 p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-spectral-300 hover:shadow-xl hover:shadow-spectral-500/10">
+          <span className="text-3xl" aria-hidden>🎮</span>
+          <span className="mt-3 block font-display text-xl font-bold text-spectral-300">Abrir a mesa interativa</span>
+          <span className="mt-2 block text-sm leading-relaxed text-gray-300">Simule movimento, combate, inimigos, níveis e Escuridão com peças virtuais e Modo Mestre.</span>
+          <span className="mt-3 inline-block text-sm font-bold text-spectral-300">Simular agora →</span>
+        </button>
+      </div>
+
+      <div className="mb-8 grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_220px]">
+        <Card className="border-spectral-400/40">
+          <CardTitle icon="🖼️" color="text-spectral-300">Aprenda olhando os componentes</CardTitle>
+          <p className="text-sm leading-relaxed text-gray-300">As imagens extraídas do manual aparecem com legenda e referências de página. Clique em qualquer figura para ampliar e comparar com a sua caixa.</p>
+        </Card>
+        <ManualFigure src="/manual/story-archangel.jpg" alt="Ilustração de um arcanjo alado do manual" caption="Os Portadores da Luz enfrentam a Escuridão." page={7} />
+      </div>
 
       {/* Quick facts */}
       <div className="grid sm:grid-cols-3 gap-4 mb-8">

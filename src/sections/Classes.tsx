@@ -1,10 +1,21 @@
 import { useState } from 'react'
 import { SectionTitle, Card, CardTitle, BulletList, NoteBox, Badge } from '../components/ui'
 import { heroClasses } from '../data/gameData'
+import ManualFigure from '../components/ManualFigure'
+
+const classImages: Record<string, { src: string; alt: string; caption: string; page: number }> = {
+  mago: { src: '/manual/mage-amulet.jpg', alt: 'Amuleto Mágico do Mago', caption: 'Os quatro quadrantes do Amuleto controlam a rotação dos feitiços.', page: 30 },
+  paladino: { src: '/manual/paladin-board.jpg', alt: 'Tabuleiro de Consagração do Paladino', caption: 'Os marcadores de Consagração ficam associados às colunas de talentos.', page: 32 },
+  berserker: { src: '/manual/berserker-board.jpg', alt: 'Componentes de postura do Berserker', caption: 'A postura atual define quais habilidades e talentos podem ser usados.', page: 33 },
+  ladino: { src: '/manual/ladino-bag.jpg', alt: 'Bolsa de Ferramentas de Roubo do Ladino', caption: 'Os marcadores comprados da bolsa determinam as ações e bônus do turno.', page: 33 },
+  xama: { src: '/manual/shaman-elements.jpg', alt: 'Tabuleiro de Elementos do Xamã', caption: 'Os indicadores de Elemento avançam até MÁX. e podem conceder um poder especial.', page: 34 },
+  patrulheiro: { src: '/manual/ranger-arrows.jpg', alt: 'Cartas de Flecha do Patrulheiro', caption: 'As cartas reveladas formam a fileira de mira do ataque à distância.', page: 35 },
+}
 
 export default function Classes() {
   const [selected, setSelected] = useState(0)
   const cls = heroClasses[selected]
+  const classImage = classImages[cls.id]
 
   return (
     <div>
@@ -58,6 +69,8 @@ export default function Classes() {
             <p className="text-gray-300 leading-relaxed text-sm sm:text-base">{cls.description}</p>
           </div>
         </Card>
+
+        {classImage && <ManualFigure src={classImage.src} alt={classImage.alt} caption={classImage.caption} page={classImage.page} />}
 
         <Card>
           <CardTitle icon="⚙️" color="text-spectral-300">

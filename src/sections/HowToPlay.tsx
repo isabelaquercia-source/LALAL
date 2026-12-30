@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { SectionTitle, Card, CardTitle, BulletList, NoteBox, Badge } from '../components/ui'
 import { gamePhases, heroActions, levelCosts, expRules } from '../data/gameData'
+import ManualFigure from '../components/ManualFigure'
+import { RoundFlowDiagram } from '../components/Diagrams'
 
 export default function HowToPlay() {
   const [activePhase, setActivePhase] = useState(0)
@@ -44,6 +46,8 @@ export default function HowToPlay() {
         title="Como Jogar"
         subtitle="A estrutura completa de uma rodada: as 4 fases, as 5 ações dos heróis e um walkthrough interativo de uma rodada inteira."
       />
+
+      <div className="mb-8"><RoundFlowDiagram /></div>
 
       {/* Phase stepper */}
       <h2 className="font-display text-2xl font-bold text-ember-300 mb-4">As 4 fases em detalhe</h2>
@@ -92,6 +96,8 @@ export default function HowToPlay() {
         ))}
       </div>
 
+      <ManualFigure className="mb-8" src="/manual/level-panel.jpg" alt="Painel de nível e experiência" caption="Consulte o Painel de Nível antes de gastar EXP." page={25} />
+
       {/* EXP & Leveling */}
       <div className="grid lg:grid-cols-2 gap-4 mb-10">
         <Card>
@@ -136,6 +142,8 @@ export default function HowToPlay() {
           </NoteBox>
         </Card>
       </div>
+
+      <ManualFigure className="mb-8" src="/manual/movement.jpg" alt="Exemplo de movimento com pontos de movimento" caption="Visualize os caminhos ortogonais antes de gastar os PM." page={16} />
 
       {/* Interactive round walkthrough */}
       <h2 className="font-display text-2xl font-bold text-ember-300 mb-4">🎮 Walkthrough interativo: uma rodada completa</h2>

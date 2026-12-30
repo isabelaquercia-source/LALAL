@@ -11,9 +11,13 @@ import Advanced from './sections/Advanced'
 import Missions from './sections/Missions'
 import QuizSection from './sections/QuizSection'
 import Glossary from './sections/Glossary'
+import Guide from './sections/Guide'
+import Table from './sections/Table'
 
 const VALID_SECTIONS = [
   'inicio',
+  'guia',
+  'mesa',
   'historia',
   'componentes',
   'preparacao',
@@ -53,6 +57,8 @@ export default function App() {
   return (
     <Layout active={section} onNavigate={navigate}>
       {section === 'inicio' && <Home onNavigate={navigate} />}
+      {section === 'guia' && <Guide onNavigate={navigate} />}
+      {section === 'mesa' && <Table />}
       {section === 'historia' && <Story />}
       {section === 'componentes' && <ComponentsSection />}
       {section === 'preparacao' && <Setup />}

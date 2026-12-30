@@ -1,6 +1,8 @@
 import { SectionTitle, Card, CardTitle, BulletList, NoteBox } from '../components/ui'
 import DiceSimulator from '../components/DiceSimulator'
 import { combatSteps } from '../data/gameData'
+import ManualFigure from '../components/ManualFigure'
+import { AttackRangeDiagram } from '../components/Diagrams'
 
 export default function Combat() {
   return (
@@ -34,6 +36,8 @@ export default function Combat() {
           </p>
         </Card>
       </div>
+      <ManualFigure className="mb-8" src="/manual/attack-types.jpg" alt="Ícones dos três tipos de ataque do manual" caption="Corpo a Corpo, Mágico e À Distância têm alcances diferentes." page={19} />
+      <div className="mb-8"><AttackRangeDiagram /></div>
       <div className="mb-10">
         <NoteBox type="warning">
           <strong>Campo de Visão (CdV):</strong> o alvo só está no CdV se não houver paredes ou portas fechadas em linha
@@ -42,6 +46,8 @@ export default function Combat() {
           Mágicos e À Distância.
         </NoteBox>
       </div>
+
+      <ManualFigure className="mb-8" src="/manual/line-of-sight.jpg" alt="Exemplo de campo de visão" caption="O campo de visão é verificado em linha reta, sem diagonais." page={19} />
 
       {/* Combat steps */}
       <h2 className="font-display text-2xl font-bold text-ember-300 mb-4">Resolvendo um ataque — passo a passo</h2>
@@ -89,6 +95,8 @@ export default function Combat() {
           />
         </Card>
       </div>
+
+      <ManualFigure className="mb-8" src="/manual/dice-pool.jpg" alt="Exemplo de acervo de dados" caption="Monte o acervo antes de rolar; depois aplique os efeitos na ordem escolhida." page={20} />
 
       {/* Simulator */}
       <h2 className="font-display text-2xl font-bold text-ember-300 mb-4">Hora de praticar!</h2>

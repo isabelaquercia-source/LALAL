@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { SectionTitle, Card, CardTitle, Badge, BulletList, NoteBox } from '../components/ui'
 import { diceTypes } from '../data/gameData'
+import ManualFigure from '../components/ManualFigure'
 
 const tabs = [
   { id: 'dados', label: '🎲 Dados', },
@@ -42,6 +43,7 @@ export default function ComponentsSection() {
 
       {tab === 'dados' && (
         <div className="space-y-4 fade-up">
+          <ManualFigure src="/manual/dice-pool.jpg" alt="Exemplo de acervo de dados do manual" caption="O acervo reúne ataque, defesa e dados especiais em uma única rolagem." page={20} />
           <Card>
             <CardTitle>Os 5 tipos de dados</CardTitle>
             <p className="text-gray-300 mb-4 text-sm sm:text-base">
@@ -85,6 +87,10 @@ export default function ComponentsSection() {
 
       {tab === 'heroi' && (
         <div className="space-y-4 fade-up">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <ManualFigure src="/manual/hero-board.jpg" alt="Tabuleiro de herói" caption="Espaços de item, EXP e nível ficam visíveis." page={8} />
+            <ManualFigure src="/manual/hero-card.jpg" alt="Carta de herói" caption="A carta apresenta classe, habilidades e atributos." page={9} />
+          </div>
           <Card>
             <CardTitle>Tabuleiro de Herói</CardTitle>
             <p className="text-gray-300 mb-4 text-sm sm:text-base">
@@ -131,6 +137,10 @@ export default function ComponentsSection() {
 
       {tab === 'itens' && (
         <div className="space-y-4 fade-up">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <ManualFigure src="/manual/treasure-markers.jpg" alt="Marcadores de tesouro" caption="As cores indicam a raridade do tesouro." page={9} />
+            <ManualFigure src="/manual/item-card.jpg" alt="Carta de item" caption="A carta indica espaço de equipamento, habilidades e dados." page={10} />
+          </div>
           <Card>
             <CardTitle>Bolsa de Tesouros</CardTitle>
             <p className="text-gray-300 mb-4 text-sm sm:text-base">
@@ -202,6 +212,12 @@ export default function ComponentsSection() {
 
       {tab === 'inimigos' && (
         <div className="space-y-4 fade-up">
+          <ManualFigure src="/manual/enemy-minis.jpg" alt="Miniaturas de inimigos e chefes" caption="Reconheça as miniaturas antes de posicionar os inimigos." page={4} />
+          <div className="grid gap-4 sm:grid-cols-3">
+            <ManualFigure src="/manual/turba-card.jpg" alt="Carta de Turba" caption="Turba: Líder, Servos, Vida, Defesa e recompensa." page={10} />
+            <ManualFigure src="/manual/wandering-card.jpg" alt="Carta de Monstro Vagante" caption="Vagante: padrão de ativação e recompensas próprias." page={11} />
+            <ManualFigure src="/manual/boss-card.jpg" alt="Carta de Chefe" caption="Chefe: ações, ativação e indicador próprios." page={11} />
+          </div>
           <Card>
             <CardTitle>3 tipos de inimigo</CardTitle>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -259,6 +275,9 @@ export default function ComponentsSection() {
 
       {tab === 'mapa' && (
         <div className="space-y-4 fade-up">
+          <ManualFigure src="/manual/tiles.jpg" alt="Conjunto de peças de jogo do manual" caption="As peças frente e verso formam a masmorra da Missão." page={4} />
+          <ManualFigure src="/manual/map-zones.jpg" alt="Peças de masmorra com zonas e paredes" caption="Compare a arte das zonas e as paredes com a sua montagem." page={12} />
+          <ManualFigure src="/manual/door-cards.jpg" alt="Cartas e marcadores de porta" caption="Portas fechadas bloqueiam movimento e Campo de Visão." page={12} />
           <Card>
             <CardTitle>Peças e Zonas</CardTitle>
             <BulletList

@@ -1,5 +1,6 @@
 import { SectionTitle, Card, BulletList, NoteBox } from '../components/ui'
 import { advancedRules } from '../data/gameData'
+import ManualFigure from '../components/ManualFigure'
 
 export default function Advanced() {
   return (
@@ -9,6 +10,11 @@ export default function Advanced() {
         title="Regras Avançadas"
         subtitle="Sombra e Luz, Chefes, condições, marcadores especiais, Modo Solo e tudo mais que separa um novato de um verdadeiro Portador da Luz."
       />
+
+      <div className="mb-8 grid gap-4 sm:grid-cols-2">
+        <ManualFigure src="/manual/darkness-track.jpg" alt="Indicador de Escuridão" caption="Acompanhe o avanço e os eventos da Escuridão." page={26} />
+        <ManualFigure src="/manual/boss-board.jpg" alt="Tabuleiro de Chefe" caption="Chefes substituem o indicador comum pelas próprias regras." page={27} />
+      </div>
 
       <div className="space-y-6">
         {advancedRules.map((group) => (
