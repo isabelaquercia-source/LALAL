@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-abyss-950: #0b0713;
+  --color-abyss-900: #140d21;
+  --color-abyss-800: #1d1430;
+  --color-abyss-700: #2a1d45;
+  --color-abyss-600: #3b2a5e;
+  --color-ember-300: #fcd34d;
+  --color-ember-400: #fbbf24;
+  --color-ember-500: #f59e0b;
+  --color-ember-600: #d97706;
+  --color-blood-400: #f87171;
+  --color-blood-500: #ef4444;
+  --color-spectral-300: #c4b5fd;
+  --color-spectral-400: #a78bfa;
+  --color-spectral-500: #8b5cf6;
+  --font-display: "Georgia", "Times New Roman", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-abyss-950);
+  color: #e5e0f0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-abyss-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-abyss-600);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-spectral-500);
+}
+
+@keyframes dice-tumble {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(20deg) scale(1.15); }
+  50% { transform: rotate(-15deg) scale(0.95); }
+  75% { transform: rotate(10deg) scale(1.1); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+.dice-rolling {
+  animation: dice-tumble 0.5s ease-in-out;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fade-up 0.4s ease-out both;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 12px rgba(251, 191, 36, 0.25); }
+  50% { box-shadow: 0 0 24px rgba(251, 191, 36, 0.5); }
+}
+.pulse-glow {
+  animation: pulse-glow 2.4s ease-in-out infinite;
+}
